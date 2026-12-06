@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adventskalender für Maya</title>
-  <link rel="icon" href="favicon-maya.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <script>(function(){if(window.innerWidth>720){window.__PHONE=1;document.documentElement.classList.add('phone');try{Object.defineProperty(window,'innerWidth',{get:function(){return 420},configurable:true})}catch(e){}}})();</script>
@@ -1173,8 +1172,7 @@ function showContent(d){
     if(it.titel)content.appendChild(el("h2",null,it.titel));
     if(it.text)content.appendChild(el("p",null,it.text));
     const v=document.createElement("video");v.src=it.src;v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.className="edvid";content.appendChild(v);
-    const dlv=el("button","btn red","Video speichern");dlv.onclick=async()=>{dlv.disabled=true;try{const blob=await (await fetch(it.src)).blob();const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-      if(dl)await dl.save({filename:(it.file||"edit-tag"+d)+".mp4",data:blob});else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(it.file||"edit-tag"+d)+".mp4";document.body.appendChild(a);a.click();a.remove()}}catch(e){}dlv.disabled=false};content.appendChild(dlv);
+    const dlv=el("button","btn red","Video speichern");const svv=fileSaver(it.src,(it.file||"edit-tag"+d)+".mp4");dlv.onclick=()=>svv(dlv);content.appendChild(dlv);
     const close=el("button","btn","Schliessen");close.onclick=()=>{try{v.pause()}catch(e){}hide()};content.appendChild(close);
     overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0;return;
   }
@@ -1507,10 +1505,21 @@ const WDE=[
  ["mit "+CONFIG.sie+" eine Woche nach Paris","mit "+CONFIG.sie+" eine Woche nach Ibiza"],
  ["die Party des Jahres schmeissen und niemand kommt","eingeladen sein und den letzten Bus verpassen"]
 ];
+function shareOrDownload(blob,name){
+  /* Handy: Teilen-Menue (dort "Bild/Video sichern"), sonst normaler Download. Kein await davor, sonst blockt iOS. */
+  try{const file=new File([blob],name,{type:blob.type||"application/octet-stream"});
+    if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return true}}catch(e){}
+  const u=URL.createObjectURL(blob),a=document.createElement("a");a.download=name;a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}
+function dataURLBlob(du){const [h,b64]=du.split(",");const bin=atob(b64),arr=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);return new Blob([arr],{type:(h.match(/:(.*?);/)||[,"image/png"])[1]})}
 async function saveCanvas(cv,name){
-  try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-    if(dl){const blob=await new Promise(r=>cv.toBlob(r,"image/png"));await dl.save({filename:name,data:blob});return true}}catch(e){if(e&&e.code==="declined")return false}
-  const a=document.createElement("a");a.download=name;a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();return true}
+  if(window.claude&&window.claude.use){try{const dl=await window.claude.use("downloads");if(dl){const blob=await new Promise(r=>cv.toBlob(r,"image/png"));await dl.save({filename:name,data:blob});return true}}catch(e){if(e&&e.code==="declined")return false}}
+  return shareOrDownload(dataURLBlob(cv.toDataURL("image/png")),name)}
+function fileSaver(src,name){
+  let blob=null;fetch(src).then(r=>r.blob()).then(b=>{blob=b}).catch(()=>{});
+  return async(btn)=>{
+    if(window.claude&&window.claude.use){try{btn.disabled=true;const b=blob||await (await fetch(src)).blob();const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:name,data:b});btn.disabled=false;return}}catch(e){btn.disabled=false;if(e&&e.code==="declined")return}}
+    if(blob){shareOrDownload(blob,name);return}
+    btn.textContent="Lädt … nochmal tippen";fetch(src).then(r=>r.blob()).then(b=>{blob=b;btn.textContent=name.endsWith(".mp3")?"ASMR speichern":"Video speichern"}).catch(()=>{const a=document.createElement("a");a.href=src;a.download=name;a.target="_blank";document.body.appendChild(a);a.click();a.remove()})}}
 function buildDress(){
   const SK="lebkuchenAdvent-"+CONFIG.name+"-dress",W=52,H=60,OX=10,OY=5;
   const CAT=[
