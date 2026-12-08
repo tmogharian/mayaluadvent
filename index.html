@@ -711,6 +711,19 @@ html.mob .ground::before,html.phone .ground::before{top:-14px!important;height:1
 @keyframes ipop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .ifly{position:absolute;pointer-events:none;image-rendering:pixelated;animation:ifly 1.6s ease-out forwards;z-index:3}
 @keyframes ifly{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-170px) scale(1.2);opacity:0}}
+
+.rf{margin:6px 0 14px;text-align:center}
+.rfcnt{font-family:'PixT',monospace;font-size:13px;color:#d6247a;margin-bottom:8px}
+.rfphone{background:#2a2140;border-radius:22px;padding:10px 10px 18px;box-shadow:0 0 0 3px var(--ink);max-width:320px;margin:0 auto}
+.rfhead{color:#ffd1e3;font-family:'PixT',monospace;font-size:12px;padding:4px 0 10px;border-bottom:2px solid #4a3a66;margin-bottom:14px}
+.rfmsgs{min-height:80px;display:flex;align-items:flex-start}
+.rfmsg{background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:18px;text-align:left;max-width:85%;animation:ipop .3s cubic-bezier(.2,1.5,.4,1) both}
+.rfbtns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+html.bt5 .content .btn.rfred{background:linear-gradient(#ff6b7a,#e8323c)!important;color:#fff!important;box-shadow:inset 0 -4px 0 #a52a35,0 0 0 3px var(--ink),0 5px 0 3px var(--ink)!important}
+html.bt5 .content .btn.rfgreen{background:linear-gradient(#8ff0a8,#35c45a)!important;color:#0f3a1c!important;box-shadow:inset 0 -4px 0 #1f8a3c,0 0 0 3px var(--ink),0 5px 0 3px var(--ink)!important}
+.rfinfo{min-height:48px;margin-top:12px;font-size:16px;line-height:1.35}
+.rfinfo.ok{color:#1f6a35}.rfinfo.no{color:#c8323c}
+.rfscore{font-family:'PixT',monospace;font-size:40px;color:#d6247a;margin:6px 0}
 </style>
 </head>
 <body>
@@ -811,21 +824,21 @@ const STORY = {
   6:"Der Tag danach. Sofa, Decke, Snacks. Die Partyplanung wird um 24 Stunden verschoben. Mindestens.",
   7:"Party-Vorbereitung, Punkt eins: weiche Hände sind Pflicht. Falls jemand Händchen halten will. (Nur ihr zwei.)",
   8:"Die Presse hat Wind bekommen und will ein Interview! Wichtigste Vorbereitung: frischer Atem und die perfekte Pose.",
-  9:"Ein Typ schreibt. Krisensitzung am Kamin. Screenshots werden analysiert, jedes Emoji wird gedeutet. Ergebnis: Er kommt nicht auf die Gästeliste.",
-  10:"Neue Regel für die Party: Girls only. Die Tür bekommt eine pinke Schleife, als Zeichen. Typen bleiben draussen.",
+  9:"Die Party-Spiele werden getestet. Die wichtigste Frage des Abends beginnt mit: «Würdest du eher …?» Ein paar Antworten bleiben besser unter uns.",
+  10:"Nach dem Spieleabend steht fest: neue Regel für die Party. Girls only. Die Tür bekommt eine pinke Schleife, als Zeichen. Typen bleiben draussen.",
   11:"Zu viel Stress vor der Party. {sie} zieht die Notbremse: Badewanne, Musik, Handy weg. Die Einladungen laufen nicht weg.",
   12:"Für die Einladungen braucht es Fotos. Professionelle Fotos. {sie} hält die Kamera, {er} hat ungefähr 400 Posen.",
   13:"Vor der Party wird regeneriert: Gesichtsmasken, Kerzen, ein Film. Das Feuer im Kamin brennt, und niemand schaut aufs Handy. Fast niemand.",
   14:"Beim Aufräumen taucht eine Kiste aus den 2000ern auf. Darin: Spielzeug, Glitzer und ein sehr fragwürdiges Foto von früher.",
   15:"Der offizielle Party-Duft wird gewählt. Ab heute riecht jede Party ein bisschen nach {er}.",
-  16:"Party-Test Nummer eins: das Outfit. Grosse Anprobe, zehn Looks, und am Ende ist der Spiegel überzeugt.",
-  17:"Die Party-Spiele werden getestet. Die wichtigste Frage des Abends beginnt mit: «Würdest du eher…?»",
+  16:"Nächster Party-Test: das Outfit. Grosse Anprobe, zehn Looks, und am Ende ist der Spiegel überzeugt.",
+  17:"Ein Typ schreibt und fragt, ob er doch an die Party darf. Krisensitzung am Kamin. Screenshots werden analysiert, jedes Emoji wird gedeutet. Ergebnis: Girls only bleibt girls only. {sie} hat dazu sogar etwas geschnitten.",
   18:"Es klopft. Vor der Tür steht ein seltsames kleines Wesen mit sehr vielen Zähnen. Es ist nicht eingeladen. Es darf trotzdem bleiben. Sein Name: {hund}.",
   19:"Drei Uhr nachts, Fressattacke. Die Häschen stehen vor dem Kühlschrank, {hund} auch. Zum Glück gibt es Pommes, und {sie} zahlt.",
   20:"Glow-up-Probe. Haare, Make-up, Duft. Der Spiegel sagt: bereit. {er} sagt: noch fünf Minuten. Es werden fünfzig.",
-  21:"Die Deko kommt! Der Baum vor dem Haus wird pink geschmückt, überall hängen Lichterketten, und {hund} sitzt mitten im Glitzer.",
+  21:"Die Deko kommt! Im Party-Raum steht plötzlich ein Baum, und er wird pink geschmückt. Überall hängen Lichterketten, und {hund} sitzt mitten im Glitzer.",
   22:"Getting ready. Musik an, Feuerzeug in der Tasche, das Outfit sitzt. Morgen ist es so weit.",
-  23:"Der Abend davor. Über dem Haus fliegt ein Schlitten vorbei. Die Häschen liegen auf dem Sofa und sind viel zu aufgeregt zum Schlafen.",
+  23:"Der Abend davor. Über dem Haus fliegt ein Schlitten vorbei. Die Häschen liegen auf dem Sofa, viel zu aufgeregt zum Schlafen. Also schauen sie sich ein ganzes Jahr voller Videos von sich an.",
   24:"Die Party! Die Musik läuft, das Haus glitzert, alles ist perfekt. Dann schauen die Häschen auf die Gästeliste. Darauf stehen nur zwei Namen: {sie} und {er}. Und ehrlich gesagt: Mehr braucht es nicht. Frohe Weihnachten, {er}. ♥"
 };
 const CHAT={
@@ -837,15 +850,15 @@ const CHAT={
  6:[["m","ich bin tot"],["t","ich auch"],["m","partyplanung um 24 stunden verschieben?"],["t","mindestens. sofa, decke, snacks"],["t","süss oder salzig?"],["c",["süss","salzig"],["süss. die snacks sind schon im sack :)","salzig. chips sind offen, der rest ist im sack :)"]],["m","du bist die beste"]],
  7:[["t","vorbereitung punkt 1: weiche hände"],["m","wieso das denn"],["t","falls jemand händchen halten will"],["m","wer denn"],["t","wir zwei. offensichtlich <3"]],
  8:[["m","ALARM"],["m","die presse will ein interview über die party :o"],["t","welche presse"],["m","egal!! was machen wir"],["t","frischer atem und die perfekte pose"],["t","welche pose?"],["c",["peace","kussmund"],["peace. klassiker.","kussmund. iconic."]],["t","kaugummi ist im sack. pink, natürlich"]],
- 9:[["m","krisensitzung"],["m","er hat geschrieben"],["x","{er} hat 7 Screenshots gesendet"],["t","wieso «haha» mit nur einem a"],["m","GENAU DAS DENK ICH AUCH"],["t","ergebnis der sitzung: er kommt nicht auf die gästeliste"],["t","hab dir dazu was geschnitten"]],
+ 17:[["m","krisensitzung"],["m","er hat geschrieben"],["x","{er} hat 7 Screenshots gesendet"],["t","wieso «haha» mit nur einem a"],["m","GENAU DAS DENK ICH AUCH"],["m","und er fragt, ob er doch an die party darf"],["t","girls only. regel ist regel"],["t","ich hab dir dazu was geschnitten"]],
  10:[["t","neue regel für die party"],["m","?"],["t","GIRLS ONLY <3"],["t","die tür kriegt eine pinke schleife. als zeichen"],["m","typen bleiben draussen. unterschrieben."]],
  11:[["m","ich bin so gestresst wegen der party"],["t","stopp. heute ist pause."],["t","badewanne, musik, handy weg"],["m","und die einladungen?"],["t","die laufen nicht weg"],["t","schau in den sack. päckchen 11 <3"]],
  12:[["m","für die einladungen brauchen wir fotos"],["t","professionelle fotos"],["m","ich hab ungefähr 400 posen"],["t","ich halte die kamera, du posest. y2k-fotoshooting"]],
  13:[["t","vor der party wird regeneriert"],["m","masken?"],["t","masken, kerzen, snacks und ein y2k-film"],["t","welcher film?"],["c",["mean girls","legally blonde"],["mean girls. natürlich.","legally blonde. pink ist eine lebenseinstellung."]],["m","und handy weg?"],["t","…fast"],["t","selfcare-abend. der gutschein gehört dir"]],
  14:[["m","beim aufräumen gefunden :("],["x","{er} hat ein Foto gesendet"],["t","NEIN. eine kiste aus den 2000ern??"],["m","glitzer, spielzeug und ein sehr fragwürdiges foto von uns"],["t","und da ist ein kleines ei drin…"],["m","was machen wir damit"],["t","draufdrücken natürlich"]],
  15:[["t","der offizielle party-duft wird gewählt"],["m","und? wie riecht die party?"],["t","nach dir. ab heute zumindest :)"],["t","check den sack <3"]],
- 16:[["m","party-test nr. 1: das outfit"],["t","wir machen eine anprobe"],["m","ich hab 10 outfits im kopf"],["t","dann probier sie aus. ich hab ein häschen zum anziehen vorbereitet"]],
- 17:[["t","die party-spiele müssen getestet werden"],["m","welche?"],["t","würdest du eher…?"],["m","würdest du eher aufhören zu fragen oder…"],["t","spiel einfach :/"]],
+ 16:[["m","nächster party-test: das outfit"],["t","wir machen eine anprobe"],["m","ich hab 10 outfits im kopf"],["t","dann probier sie aus. ich hab ein häschen zum anziehen vorbereitet"]],
+ 9:[["t","die party-spiele müssen getestet werden"],["m","welche?"],["t","würdest du eher…?"],["m","würdest du eher aufhören zu fragen oder…"],["t","spiel einfach :/"]],
  18:[["x","Es klopft an der Tür"],["m","{sie}. vor der tür steht was"],["m","es hat sehr viele zähne"],["t","eingeladen?"],["m","nein"],["f","hallo. ich bin {hund}. darf ich bleiben"],["t","reinlassen?"],["c",["reinlassen","tür zu"],["…okay. aber nur mit schleife","tür zu. … wieso sitzt es jetzt auf dem sofa?"]],["x","{hund} ist der Gruppe beigetreten"]],
  19:[["m","es ist 3 uhr"],["m","ich hab hunger"],["t","ich auch"],["f","ich auch"],["t","essen um 3 uhr, ich zahle"],["t","pommes oder nuggets?"],["c",["pommes","nuggets"],["pommes. mit extra mayo.","nuggets. 20 stück. wir teilen. vielleicht."]]],
  20:[["t","glow-up-probe: haare, make-up, duft"],["m","noch 5 minuten"],["x","50 Minuten später"],["m","noch 5 minuten"],["t","lippen nicht vergessen"]],
@@ -915,7 +928,8 @@ const INHALT = {
   12: { icon:"", typ:"gutschein", titel:"Y2K-Fotoshooting", text:"Gutschein für ein Y2K-Fotoshooting mit mir. Outfits, Posen, Glitzer – du bist der Star." },
   13: { icon:"", typ:"gutschein", titel:"Selfcare-Abend", text:"Ein Selfcare-Abend zusammen: Gesichtsmasken, Snacks und ein Y2K-Film." },
   14: { typ:"tama", titel:"Ein Tamagotchi aus den 2000ern!", text:"In der alten Kiste lag ein kleines Ei. Kümmere dich um das, was rausschlüpft!" },
-  17: { typ:"wde", titel:"Party-Spiel: Würdest du eher …?", text:"12 Fragen, keine Ausreden. Am Schluss erfährst du deinen Party-Typ." },
+  9: { typ:"wde", titel:"Party-Spiel: Würdest du eher …?", text:"12 Fragen, keine Ausreden. Am Schluss erfährst du deinen Party-Typ." },
+  17: {typ:"video", src:"videos/tag17.mp4", file:"krisensitzung", titel:"Die Krisensitzung", text:"Beweismaterial aus der Krisensitzung. Ton an."},
   21: { typ:"deko", titel:"Party-Deko!", text:"Zieh die Sachen in den Raum und dekorier unsere Party." },
 };
 const IDEEN = ["ein Foto von uns","eine kleine Nachricht","ein Insider-Witz","ein Gutschein","ein Rätsel","ein Lied","eine Erinnerung","ein kurzes Video","ein Gedicht","ein Rezept zum Zusammen-Backen"];
@@ -1173,6 +1187,7 @@ function showContent(d){
     if(it.text)content.appendChild(el("p",null,it.text));
     const v=document.createElement("video");v.src=it.src;v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.className="edvid";content.appendChild(v);
     const dlv=el("button","btn red","Video speichern");const svv=fileSaver(it.src,(it.file||"edit-tag"+d)+".mp4");dlv.onclick=()=>svv(dlv);content.appendChild(dlv);
+    v.addEventListener("error",()=>{const ph=el("div","asmrbox","Das Video ist noch in Bearbeitung. Schau später nochmal rein :)");v.replaceWith(ph);dlv.remove()});
     const close=el("button","btn","Schliessen");close.onclick=()=>{try{v.pause()}catch(e){}hide()};content.appendChild(close);
     overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0;return;
   }
@@ -1520,6 +1535,7 @@ function fileSaver(src,name){
     if(window.claude&&window.claude.use){try{btn.disabled=true;const b=blob||await (await fetch(src)).blob();const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:name,data:b});btn.disabled=false;return}}catch(e){btn.disabled=false;if(e&&e.code==="declined")return}}
     if(blob){shareOrDownload(blob,name);return}
     btn.textContent="Lädt … nochmal tippen";fetch(src).then(r=>r.blob()).then(b=>{blob=b;btn.textContent=name.endsWith(".mp3")?"ASMR speichern":"Video speichern"}).catch(()=>{const a=document.createElement("a");a.href=src;a.download=name;a.target="_blank";document.body.appendChild(a);a.click();a.remove()})}}
+
 function buildDress(){
   const SK="lebkuchenAdvent-"+CONFIG.name+"-dress",W=52,H=60,OX=10,OY=5;
   const CAT=[
@@ -1834,7 +1850,7 @@ function buildMemory(bilder){
 
 /* ---------- Ein Bild pro Kapitel ---------- */
 const PIC_ICON={1:"ex",2:"q",3:"q",4:"star",5:"note",6:"zzz",7:"heart",8:"star",9:"q",10:"heart",11:"zzz",12:"star",13:"heart",14:"ex",15:"star",16:"heart",17:"q",18:"ex",19:"ex",20:"star",21:"star",22:"note",23:"zzz",24:"heart"};
-const PIC_NIGHT=[9,13,19,23];
+const PIC_NIGHT=[13,17,19,23];
 function mayaPic(d){
   const W=160,H=90,F=74,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");c.imageSmoothingEnabled=false;
   c.drawImage(homeView(0,false,{raw:true,upto:Math.max(0,d-1)}),0,0);
@@ -1865,8 +1881,8 @@ function showStory(){
 }
 document.getElementById("storyBtn").onclick=showStory;
 /* ---------- Party-Raum (sammelt die Geschenke) ---------- */
-const MORGEN={1:"gästeliste. bring stift.",2:"ich hab NICHTS zum anziehen.",3:"wir brauchen ein motto.",4:"probe-party. nur ganz kurz.",5:"ich bin tot.",6:"punkt 1 der vorbereitung: hände.",7:"ALARM. die presse ruft an.",8:"er hat geschrieben.",9:"neue regel für die party.",10:"ich bin so gestresst…",11:"wir brauchen fotos für die einladungen.",12:"vor der party wird regeneriert.",13:"beim aufräumen gefunden…",14:"der party-duft wird gewählt.",15:"grosse anprobe.",16:"party-spiele testen.",17:"es klopft. eingeladen ist niemand.",18:"es ist 3 uhr und ich hab hunger.",19:"glow-up-probe.",20:"DIE DEKO IST DA.",21:"getting ready.",22:"ich kann nicht schlafen.",23:"ES IST SO WEIT."};
-const HOME_NAMES={1:"Party-Maskottchen",2:"Gästeliste",3:"Kleiderstange",4:"Discokugel",5:"Konfetti",6:"Snacks",7:"Handcreme",8:"Kaugummi",9:"Das Handy (er hat geschrieben)",10:"Schleife an der Tür",11:"Badebombe",12:"Fotowand",13:"Kerzen",14:"Tamagotchi",15:"Parfum",16:"Spiegel",17:"Spielkarten",18:"{hund} auf dem Sofa",19:"Pommes",20:"Lippenpflege",21:"Baum, Ballons + Lichter",22:"Feuerzeug",23:"Kamera",24:"Motorrad-Sticker"};
+const MORGEN={1:"gästeliste. bring stift.",2:"ich hab NICHTS zum anziehen.",3:"wir brauchen ein motto.",4:"probe-party. nur ganz kurz.",5:"ich bin tot.",6:"punkt 1 der vorbereitung: hände.",7:"ALARM. die presse ruft an.",8:"party-spiele testen.",9:"neue regel für die party.",10:"ich bin so gestresst…",11:"wir brauchen fotos für die einladungen.",12:"vor der party wird regeneriert.",13:"beim aufräumen gefunden…",14:"der party-duft wird gewählt.",15:"grosse anprobe.",16:"er hat geschrieben.",17:"es klopft. eingeladen ist niemand.",18:"es ist 3 uhr und ich hab hunger.",19:"glow-up-probe.",20:"DIE DEKO IST DA.",21:"getting ready.",22:"ich kann nicht schlafen.",23:"ES IST SO WEIT."};
+const HOME_NAMES={1:"Party-Maskottchen",2:"Gästeliste",3:"Kleiderstange",4:"Discokugel",5:"Konfetti",6:"Snacks",7:"Handcreme",8:"Kaugummi",9:"Spielkarten",10:"Schleife an der Tür",11:"Badebombe",12:"Fotowand",13:"Kerzen",14:"Tamagotchi",15:"Parfum",16:"Spiegel",17:"Das Handy (er hat geschrieben)",18:"{hund} auf dem Sofa",19:"Pommes",20:"Lippenpflege",21:"Baum, Ballons + Lichter",22:"Feuerzeug",23:"Kamera",24:"Motorrad-Sticker"};
 let HOME_SPR=null;
 function homeSprites(){if(HOME_SPR)return HOME_SPR;const S={},mk=(rows,map)=>{const G=Grid(Math.max(...rows.map(r=>r.length)),rows.length);G.sprite(rows,map,0,0);const c=document.createElement("canvas");G.pad().paint(c,1);return c};
   const D=dekoSprites(),g=k=>{const c=document.createElement("canvas");D[k].pad().paint(c,1);return c};
@@ -1880,7 +1896,7 @@ function homeSprites(){if(HOME_SPR)return HOME_SPR;const S={},mk=(rows,map)=>{co
   S.kamera=mk(["..kk....","kkkkkkk.","kwwkkkkk","kwwkkkkk","kkkkkkk.","..r....."],{k:"#1b1030",w:"#9fd3ff",r:"#ff3d8f"});
   S.sofa=mk(["..pppppppppppppppppppppp..","..pPPPPPPPPPPPPPPPPPPPPp..","..pPPPPPPPPPPPPPPPPPPPPp..","ppppPPPPPPPPPPPPPPPPPPpppp","pppppppppppppppppppppppppp","pppppppppppppppppppppppppp","pppppppppppppppppppppppppp",".k......................k."],{p:"#ff5fa2",P:"#ff8fc0",k:"#1b1030"});
   S.table=mk(["wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww","pppppppppppppppppppppppppppppppppppppppppppp",".k..........................................k.",".k..........................................k.",".k..........................................k.",".k..........................................k."],{w:"#ffffff",p:"#ffb3d1",k:"#1b1030"});
-  S.ptree=mk([".......y........", "......yyy.......", ".......p........", "......ppp.......", ".....pwppp......", "....ppppgpp.....", "......ppp.......", ".....ppppp......", "....pwpppwp.....", "...ppppppppp....", ".....ppppp......", "....pppgpppp....", "...pwppppppwp...", "..ppppppppppppp.", "....ppppppp.....", "...pppppwpppp...", "..pgppppppppgp..", ".pwppppppppppwp.", "pppppppppppppppp", "......bbb.......", "......bbb......."],{p:"#ff8fc0",w:"#ffffff",g:"#ffd76a",y:"#ffd76a",b:"#8a5a36"});HOME_SPR=S;return S}
+  S.ptree=mk([".......y........", "......yyy.......", ".......p........", "......ppp.......", ".....pwppp......", "....ppppgpp.....", "......ppp.......", ".....ppppp......", "....pwpppwp.....", "...ppppppppp....", ".....ppppp......", "....pppgpppp....", "...pwppppppwp...", "..ppppppppppppp.", "....ppppppp.....", "...pppppwpppp...", "..pgppppppppgp..", ".pwppppppppppwp.", "pppppppppppppppp", "......bbb.......", "......bbb......."],{p:"#ff8fc0",w:"#ffffff",g:"#ffd76a",y:"#ffd76a",b:"#8a5a36"});S.popcorn=mk(["..wyw..",".wywyw.","wywwywy","rwrwrwr","rwrwrwr",".rwrwr.",".rwrwr."],{w:"#ffffff",y:"#ffd76a",r:"#ff3d8f"});HOME_SPR=S;return S}
 function roomBg(c,W,H,F,pw,noFloor){
   for(let y=0;y<F;y++){c.fillStyle=y%7===6?"#824864":"#8a4f6c";c.fillRect(0,y,W,1)}
   c.fillStyle="#1b1030";c.fillRect(0,0,W,6);c.fillStyle="#fbf9f7";c.fillRect(0,0,W,1);c.fillStyle="#f08fbd";c.fillRect(0,1,W,3);c.fillStyle="#c95f95";c.fillRect(0,4,W,1);
@@ -1920,9 +1936,9 @@ function homeView(hl,big,opt){opt=opt||{};
   add(11,()=>on("bombe",137,20),141,16);
   const T=F-6+1;
   add(6,()=>on("snack",107,T),111,T-4);
-  add(9,()=>on("handy",119,T),123,T-4);
+  add(9,()=>on("karten",143,T),145,T-3);
   add(13,()=>on("kerze",131,T),134,T-4);
-  add(17,()=>on("karten",143,T),145,T-3);
+  add(17,()=>on("handy",119,T),123,T-4);
   add(19,()=>put("pommes",74),77,F-4);
   add(23,()=>put("kamera",60),64,F-3);
   add(3,()=>put("stange",24),30,F-6);
@@ -1943,7 +1959,7 @@ function showHome(){
   const sv=el("button","btn red","Bild speichern");sv.onclick=()=>{const src=homeView(0,true,{raw:true}),big=document.createElement("canvas");big.width=src.width*8;big.height=src.height*8;const x=big.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(src,0,0,big.width,big.height);saveCanvas(big,"party-raum.png")};content.appendChild(sv);
   const close=el("button","btn","Schliessen");close.onclick=hide;content.appendChild(close);
   overlay.classList.add("show");overlay.querySelector(".win").scrollTop=0}
-const NEW_OBJ={1:"box",2:"poster",3:"stange",4:"disco",5:"konfetti",6:"snack",7:"creme",8:"bubble",9:"handy",10:"schleife",11:"bombe",12:"fotos",13:"kerze",14:"tama",15:"parfum",16:"spiegel",17:"karten",18:"fuggi",19:"pommes",20:"lippen",21:"ballonP",22:"feuerzeugP",23:"kamera",24:"moto"};
+const NEW_OBJ={1:"box",2:"poster",3:"stange",4:"disco",5:"konfetti",6:"snack",7:"creme",8:"bubble",9:"karten",10:"schleife",11:"bombe",12:"fotos",13:"kerze",14:"tama",15:"parfum",16:"spiegel",17:"handy",18:"fuggi",19:"pommes",20:"lippen",21:"ballonP",22:"feuerzeugP",23:"kamera",24:"moto"};
 function objView(d){const S=homeSprites(),src=S[NEW_OBJ[d]];const w=el("div","newobj");if(!src)return w;
   const sc=Math.max(3,Math.min(9,Math.floor(Math.min(150/src.width,120/src.height))));const c=document.createElement("canvas");c.width=src.width*sc;c.height=src.height*sc;
   const x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(src,0,0,c.width,c.height);c.className="newobjcv";w.appendChild(c);return w}
